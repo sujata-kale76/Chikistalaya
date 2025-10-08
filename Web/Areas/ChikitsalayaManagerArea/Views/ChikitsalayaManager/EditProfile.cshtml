@@ -1,0 +1,62 @@
+﻿@model ChikitsalayaManager
+
+<div class="container align-content-center">
+    <div class="row">
+        <div class="col-3">
+        </div>
+        <div class="col-6 justify-content-center card">
+            <form asp-action="EditProfile" method="Post" class=" dark p-5">
+                <h3 class="text-center">Edit Profile </h3><hr />
+                <div asp-validation-summary="ModelOnly" class="text-danger">
+                </div>
+                <div class="row mb-3">
+                    <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Full Name</label>
+                    <div class="col-md-8 col-lg-9">
+                        <input class="form-control" asp-for="FirstName" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Last Name</label>
+                    <div class="col-md-8 col-lg-9">
+                        <input class="form-control" asp-for="LastName" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label for="about" class="col-md-4 col-lg-3 col-form-label">Address</label>
+                    <div class="col-md-8 col-lg-9">
+                        <textarea class="form-control" asp-for="Address"></textarea>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                </div>
+
+
+                <div class="row mb-3">
+                    <label for="Job" class="col-md-4 col-lg-3 col-form-label">Mobile No</label>
+                    <div class="col-md-8 col-lg-9">
+                        <input class="form-control" asp-for="MobileNo" />
+                        <span asp-validation-for="EmailID" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label for="Country" class="col-md-4 col-lg-3 col-form-label">Join Date</label>
+                    <div class="col-md-8 col-lg-9">
+                        <input class="form-control" asp-for="JoinDate" />
+                        <span asp-validation-for="JoinDate" class="text-danger"></span>
+                    </div>
+                </div>
+                <br/>
+                <div class="text-center">
+                    <button type="reset" class="btn btn-dark ml-5">Reset</button>
+                    <button type="submit" class="btn btn-success ml-5">Edit</button>
+                    <button class="btn btn-dark ml-5" asp-action="Index">Back</button>
+                </div>
+            </form>
+        </div>
+     </div>
+</div>
+

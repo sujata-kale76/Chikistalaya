@@ -1,0 +1,36 @@
+﻿@model Bed
+
+<div class="text-warning">
+    @TempData["Message"]
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-2">
+
+        </div>
+        <div class="col-6 card">
+            <form asp-action="Edit" method="post" class=" dark p-5">
+                <h3 class="text-center">Edit Bed Record </h3><hr />
+                
+                <input type="hidden" asp-for="BedID" />
+
+                <div class="mb-3">
+                    <label asp-for="BedNo" class="form-label">Bed No</label>
+                    <input asp-for="BedNo" class="form-control">
+                </div>
+                <div>
+                    <label class="form-label">Select Room</label>
+                    <select class="form-control" asp-for="RoomID" asp-items="@ViewBag.RoomID">
+                        <option>Select Room</option>
+                    </select>
+                    <span asp-validation-for="RoomID" class="text-danger"></span>
+                </div>
+                <br /><br />
+
+                <button type="reset" class="btn btn-dark ml-5">Reset</button>
+                <button type="submit" class="btn btn-success ml-5">Update</button>
+                <button class="btn btn-dark ml-5" asp-action="Index">Back</button>
+            </form>
+        </div>
+    </div>
+</div>

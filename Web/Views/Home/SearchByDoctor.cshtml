@@ -1,0 +1,58 @@
+﻿@model IEnumerable<SearchByDoctorDto>
+<div class="men">
+    <section class="page-title bg-1">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row">
+                <div class="container ">
+                    <div class="row">
+                        <div class="col-md-5">
+                        </div>
+                        <div class="col-md-3">
+                            <div class="widget mb-5 mb-lg-0">
+                                <h3 class="text-capitalize mb-3 text-light">Doctor List</h3>
+                                <div class="divider mb-4 ml-5 text-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                    @foreach (var temp in Model)
+                    {
+                        <div class="card border-dark ">
+                            <div class="cart-header btn-main-2 border-bottom-2 dark" style="height:60px;background-color:#88c250;">
+                                <h5 class="text-light text-capitalize text-center mt-3">  @temp.FullName </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <img src="@temp.PhotoPath" style="height:200px;width:200px;border-radius:10px;  border-dark; box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3)" "   />
+                                    </div>
+                                    <div class="col-md-9">
+                                        <p><b>Doctor Title :</b> @temp.DoctorTitle</p>
+                                        <p><b>Address :</b> @temp.Address</p>
+                                        <p><b>EmailID :</b> @temp.EmailID</p>
+                                        <p><b>MobileNo :</b> @temp.MobileNo</p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-9"></div>
+                                    <div class="col-md-3">
+                                        <a class="btn btn-main-2 btn-icon btn-round-full" asp-action="TreatmentPackageBuy" asp-route-id="@temp.ChikitsalayaID" asp-controller="Home" asp-route-id="@ViewBag.ChikitsalayaID">View Treatments</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                    }
+                </div>
+            </div>
+        </div>
+
+    </section>
+</div>
+
+
+
+
+
+
+

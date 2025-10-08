@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Appointment> 
+<div class="row ">
+    <div>
+        <h3 class="text-center">Today's Appointment List</h3>
+    </div>
+    <table class="table table-bordered text-center">
+        <thead class="bg-success">
+            <tr>
+                <th>Srno  .</th>
+                <th>AppointmentID</th>
+                <th>AppointmentDate</th>
+                <th>Location</th>
+                <th>Doctor Name</th>
+                <th>PackageOrderID</th>
+               
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                Int64 srno = 1;
+            }
+            @foreach (var temp in Model)
+            {
+                <tr>
+                    <td>@srno</td>
+                    <td>@temp.AppointmentID</td>
+                    <td>@temp.AppointmentDate</td>
+                    <td>@temp.Location</td>
+                    <td>@temp.Doctor.FullName</td>
+                    <td>@temp.PackageOrderID</td>
+                     <td>
+                        <a asp-action="CasePaper"
+                           asp-route-id="@temp.AppointmentID"
+                           asp-controller="Appointment"
+                           asp-area="DoctorArea"
+                           class="btn btn-info mt-2">CasePaper</a>
+                    </td>
+                   
+                  
+                </tr>
+                srno++;
+
+
+            }
+        </tbody>
+    </table>
+
+</div>

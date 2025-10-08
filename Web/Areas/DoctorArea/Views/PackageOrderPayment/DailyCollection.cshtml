@@ -1,0 +1,50 @@
+﻿@model IEnumerable<DailyCollectionDto>
+
+<table border="1" style="text-align:center;font-size:large" class="table table-hover" cellpadding="5">
+    <thead style="background-color:lightgreen">
+        <tr>
+            <th>SrNo</th>
+            <th>Date</th>
+            <th>PatientName</th>
+            <th>Amount</th>
+            <th>PaymentMode</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @{
+            int srno = 1;
+            decimal TotalAmount = 0;
+        }
+
+        @foreach (var temp in Model)
+        {
+            <tr>
+                <td>@srno</td>
+                <td>@temp.AppointmentDate.ToString("dd/MM/yyyy")</td>
+                <td>@temp.PatientName</td>
+                <td>@temp.Amount</td>
+                <td>@temp.PaymentMode</td>
+            </tr>
+            srno++;
+            TotalAmount = TotalAmount + @temp.Amount;
+        }
+        <tr>
+            <td colspan="3" style="text-align:right; font-weight:bold;">Total Amount:</td>
+            <td> @TotalAmount</td>
+        </tr>
+    </tbody>
+</table>
+<div class="text-center">
+    <button onclick="printDailyCollection()" class="btn btn-success mt-5 text-center">Print</button>
+
+</div>
+</div>
+
+
+
+<script type="text/javascript">
+    function printDailyCollection(){
+        window.print();
+    }
+</script>

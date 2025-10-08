@@ -1,0 +1,85 @@
+﻿@model Infra.Dtos.TreatmentPackageDto
+
+<div class="text-danger">
+    @TempData["Message"]
+</div>
+<div class="container align-content-center">
+    <div class="row">
+        <div class="col-1">
+        </div>
+        <div class="col-9 justify-content-center card">
+            <form asp-action="Create" method="post" class=" dark p-5">
+                <div asp-validation-summary="ModelOnly" class="text-danger"/>
+                <h3 class="text-center">Create New TreatmentPackage </h3><hr/>
+                 <div class="row">
+                    <div class="mb-2 col-6">
+                        <label asp-for="PackageTitle" class="form-label">Package Title</label>
+                        <input asp-for="PackageTitle" class="form-control">
+                        <span asp-validation-for="PackageTitle" class="text-danger"></span>
+                    </div>
+                    <div class="mb-2 col-6">
+                        <label asp-for="PackageDesc" class="form-label">Package Desc</label>
+                        <input asp-for="PackageDesc" class="form-control">
+                        <span asp-validation-for="PackageDesc" class="text-danger"></span>
+                    </div>
+                 </div>
+                 <div class="row">
+                    <div class="col-6 mb-3">
+                        <label asp-for="Price" class="form-label">Price</label>
+                        <input asp-for="Price" class="form-control">
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label class="form-label">Select Chikitsalaya</label>
+                        <select class="form-control" asp-for="ChikitsalayaID" asp-items="@ViewBag.ChikitsalayaID">
+                            <option>Select Chikitsalya</option>
+                        </select>
+                        <span asp-validation-for="ChikitsalayaID" class="text-danger"></span>
+                    </div><br />
+                 </div>
+                <h5>+ Treatment Package Details </h5>
+                <br />
+               <table class="table">
+                   <thead>
+                       <tr>
+                            <th>Select Treatment</th>
+                            <th>Qty</th>
+                            <th>Duration in Hours</th>
+                       </tr>
+                   </thead>
+                   <tbody>
+                        @for (var i = 0; i < 5; i++)
+                        {
+                            <tr>
+                                <td>
+                                <select class="form-control" asp-for="TreatmentID" asp-items="@ViewBag.TreatmentID">
+                                    <option>Select Treatment</option>
+                                </select>
+                                <span asp-validation-for="TreatmentID" class="text-danger"></span>
+                            </td>
+                            <td>
+                                <input asp-for="Qty" class="form-control" />
+                                <span asp-validation-for="Qty" class="text-danger"></span>
+
+                            </td>
+                            <td>
+                                <input asp-for="Duration" class="form-control"/>
+                                <span asp-validation-for="Duration" class="text-danger"></span>
+
+                            </td>
+                            </tr>
+
+                        }
+                    </tbody>
+                    </table>
+                
+                <br /><br />
+
+                <button type="reset" class="btn btn-dark ml-5">Reset</button>
+                <button type="submit" class="btn btn-success ml-5">Submit</button>
+                <button class="btn btn-dark ml-5" asp-action="Index">Back</button>
+            </form>
+        </div>
+
+    </div>
+</div>

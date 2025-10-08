@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Doctor>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><link /> Doctor Table</li></h5><hr />
+        <div>
+            <a class="btn btn-primary  align-items-center " asp-action="Create"> Create New</a>
+        </div>
+        <br />
+        <div class="text-warning">
+            @TempData["Message"]
+        </div>
+        <!-- Table with hoverable rows -->
+        <div class="table-responsive pt-3">
+        <table class="table table-bordered table-hover">
+            <thead class="bg-success">
+                <tr>
+                    <th scope="col">Sr.No</th>
+                    <th scope="col">Doctor ID</th>
+                    <th scope="col">Doctor Title</th>
+                    <th scope="col">First Name</th>
+                    <th scope="col">Last Name</th>
+                    <th scope="col">Address</th>
+                    <th scope="col">EmailID</th>
+                    <th scope="col">MobileNo</th>
+                    <th scope="col">Password</th>
+                    <th scope="col">Join Date</th>
+                    <th scope="col">PhotoPath</th>
+                    <th scope="col">Chikitsalaya Name</th>
+                    <th scope="col">City Name</th>
+                        <th scope="col">Edit</th>
+                    
+                    <th scope="col"> Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    Int64 srno = 1;
+                }
+                @foreach (var temp in Model)
+                {
+                    <tr>
+                        <td>@srno</td>
+
+                        <td>@temp.DoctorID</td>
+                        <td>@temp.DoctorTitle</td>
+                        <td>@temp.FirstName</td>
+                        <td>@temp.LastName</td>
+                        <td>@temp.Address</td>
+                        <td>@temp.EmailID</td>
+                        <td>@temp.MobileNo</td>
+                        <td>@temp.Password</td>
+                        <td>@temp.JoinDate</td>
+                            <td>
+                                <img src="@temp.PhotoPath" style="height:50px;width:50px" />
+                            </td>
+                        <td>@temp.Chikitsalaya.ChikitsalayaName</td>
+                        <td>@temp.City.CityName</td>
+                        
+                     
+                        <td><a asp-action="Edit" asp-route-id="@temp.DoctorID" class="btn btn-info">Edit</a></td>
+                        <td><a asp-action="Delete" asp-route-id="@temp.DoctorID" class="btn btn-google">Delete</a></td>
+                    </tr>
+                    srno++;
+                }
+            </tbody>
+        </table>
+        <!-- End Table with hoverable rows -->
+        </div>
+    </div>
+</div>

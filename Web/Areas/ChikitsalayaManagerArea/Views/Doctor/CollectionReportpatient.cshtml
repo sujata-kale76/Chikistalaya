@@ -1,0 +1,50 @@
+﻿@model IEnumerable<PatientReportDto>
+<h5><li>Patient Report List</li></h5>
+<table border="1" style="text-align:center;font-size:large" class="table table-hover" cellpadding="5">
+    <thead style="background-color:lightgreen">
+        <tr>
+            <th>SrNo</th>
+           
+            <th>Patient Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>UserName</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @{
+            int srno = 1;
+        }
+
+        @foreach (var temp in Model)
+        {
+            <tr>
+                <td>@srno</td>
+                <td>@temp.PatientFullName</td>
+                <td>@temp.Age</td>
+                <td>@temp.Gender</td>
+                <td>@temp.UserName</td>
+                
+            </tr>
+            srno++;
+        }
+        @* <tr>
+            <td colspan="4" style="text-align:right; font-weight:bold;">Total Amount:</td>
+            <td> @TotalAmount</td>
+        </tr> *@
+    </tbody>
+</table>
+<div class="text-center">
+    <button onclick="printDailyCollection()" class="btn btn-success mt-5 text-center">Print</button>
+
+</div>
+
+
+
+
+<script type="text/javascript">
+    function printDailyCollection(){
+        window.print();
+    }
+</script>

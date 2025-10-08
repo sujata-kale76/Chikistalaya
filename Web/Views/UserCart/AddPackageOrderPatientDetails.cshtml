@@ -1,0 +1,65 @@
+﻿@model PackageOrderPatient
+<div class="men">
+    <section class="page-title bg-1">
+        <div class="overlay"></div>
+         <div class="container">
+            <div class="row">
+                <div class="col-md-3"></div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-center mt-3"> Patient Details </h5>
+
+                        </div>
+                        <div class="card-body p-5">
+                            <div class="text-danger">
+                                @TempData["Message"]
+                            </div>
+                            <form asp-action="AddPackageOrderPatientDetails" method="post" class=" text-dark " enctype="multipart/form-data">
+                                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                <input type="hidden" asp-for="PackageOrderID" value="@ViewBag.PackageOrderID" />
+                                <input type="hidden" asp-for="PackageOrder.PaymentMode" value="@ViewBag.paymentmode"/>
+                                <div class="row">
+                                    <label class="form-label " asp-for="PatientFullName"></label>
+                                    <input asp-for="PatientFullName" class="form-control" />
+                                    <span asp-validation-for="PatientFullName" class="text-danger"></span>
+                                </div>
+                                <div class="row">
+                                    <label class="form-label mt-2" asp-for="Age"></label>
+                                    <input asp-for="Age" class="form-control" />
+                                    <span asp-validation-for="Age" class="text-danger"></span>
+                                </div>
+                                <div class="row">
+                                    <label class="form-label mt-2" asp-for="PatientContactNo"></label>
+                                    <input asp-for="PatientContactNo" class="form-control" />
+                                    <span asp-validation-for="PatientContactNo" class="text-danger"></span>
+                                </div>
+                                <div class="row">
+                                    <label class="form-label mt-2">Select Gender</label>
+                                    <select class="form-control" asp-for="Gender" asp-items="@Html.GetEnumSelectList<Gender>();">
+                                        <option value="0">Select Gender</option>
+                                    </select>
+                                    <span asp-validation-for="Gender" class="text-danger"></span>
+                                </div>
+                                <div class="row">
+                                   
+                                        <label for="inputNanme4" class="form-label mt-2" asp-for="ProblemDesc"></label>
+                                       <textarea asp-for="ProblemDesc" class="form-control"></textarea>
+                                        <span asp-validation-for="ProblemDesc" class="text-danger"></span>
+                                </div>
+                                
+                                </br></br>
+
+                                <div class="text-center">
+                                    <input class="btn btn-main btn-round-full" name="submit" type="submit" value="Save & Place Order" />
+                                </div><br />
+                               
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><br /><br />
+
+</div>

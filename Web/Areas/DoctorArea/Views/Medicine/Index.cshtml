@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Medicine>
+<div class="text-danger">
+    @TempData["Message"]
+</div>
+<div>
+    <a class="btn btn-primary  align-items-center " asp-action="Create"> Create New </a>
+</div>
+<table class="table table-bordered text-center">
+    <thead class="bg-success">
+        <tr>
+            <th>Srno  .</th>
+            <th>Medicine Name</th>
+            <th>Medicine Type</th>
+            <th>BatchNo</th>
+            <th>MfgName</th>
+            <th>Edit</th>
+            <th>Delete</th>
+          
+
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            Int64 srno = 1;
+        }
+        @foreach (var temp in Model)
+        {
+            <tr>
+                <td>@srno</td>
+                <td>@temp.MedicineName</td>
+                <td>@temp.MedicineType</td>
+                <td>@temp.BatchNo</td>
+                <td>@temp.MfgName</td>
+                <td><a asp-action="Edit" asp-route-id="@temp.MedicineID" class="btn btn-info">Edit</a></td>
+
+                <td><a asp-action="Delete" asp-route-id="@temp.MedicineID" class="btn btn-google">Delete</a></td>
+
+            </tr>
+            srno++;
+
+
+        }
+    </tbody>
+</table>

@@ -1,0 +1,65 @@
+﻿@model IEnumerable<SearchByChikitsalayaDto>
+
+<div class="men">
+    <section class="page-title bg-1">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="container ">
+                        <div class="row">
+                            <div class="col-md-5">
+                            </div>
+                            <div class="col-md-3">
+                                <div class="widget mb-5 mb-lg-0">
+                                    <h3 class="text-capitalize mb-3 text-light">Chikitsalaya List</h3>
+                                    <div class="divider mb-4 ml-5 text-center"></div>
+                                </div>
+                            </div>
+                        </div>
+                        @foreach (var temp in Model)
+                        {
+                            <div class="card border-dark">
+                                <div class="cart-header  btn-main-2 border-bottom-2 dark" style="height:60px;background-color:#88c250;">
+                                    <h5 class="text-light text-capitalize text-center mt-3">  @temp.ChikitsalayaName </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <img src="@temp.LogoFilePath" style="height:200px;width:200px;border-radius:10px;  border-dark; box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3)" />
+
+                                        </div>
+                                        <div class="col-md-6">
+                                            <p><b>Owner Name   :</b> @temp.OwnerName</p>
+                                            <p><b>Address      :</b> @temp.Address</p>
+                                            <p><b>Contact No :</b> @temp.ContactNo</p>
+                                            <p><b>Establish Date :</b> @temp.EstablishmentDate</p>
+                                            <p><b> City Name :</b> @temp.CityName</p>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="row-md-2" style="height:150px;">
+                                            </div>
+                                            <form asp-action="SearchByDoctor" asp-controller="Home" method="post" class="ml-5 mt-3">
+
+                                                <input type="hidden" name="ChikitsalayaID" value="@temp.ChikitsalayaID" />
+                                                <button type="submit" class="btn btn-main-2 btn-icon btn-round-full">View Doctors</button>
+                                            </form>
+
+                                        </div>
+                                    </div>
+                                   
+                                </div>
+                            </div>
+                        
+                            <br />
+                        }
+
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

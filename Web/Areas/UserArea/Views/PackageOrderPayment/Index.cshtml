@@ -1,0 +1,34 @@
+﻿@model IEnumerable<PackageOrderpayment>
+
+<div class="card p-5">
+    <h3 class="text-center">User Make Payment</h3>
+    <hr/>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>sr.</th>
+                <th>packageorderid</th>
+                <th>PaymentDate</th>
+                <th>Amount</th>
+                <th>Payment Mode</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                Int64 srno = 1;
+            }
+            @foreach(var temp in Model)
+            {
+                <tr>
+                    <td>@srno</td>
+                    <td>@temp.PackageOrder.User.userName</td>
+                    <td>@temp.OrderDate</td>
+                    <td>@temp.Amount</td>
+                    <td>@temp.PaymentMode</td>
+                </tr>
+                srno++;
+            }
+        </tbody>
+    </table>
+</div>

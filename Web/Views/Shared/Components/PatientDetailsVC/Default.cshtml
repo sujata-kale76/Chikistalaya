@@ -1,0 +1,35 @@
+﻿
+<div class="text-justify align-center" style="background-color:lightgreen; width:100%; border-radius:10px">
+    
+    <table class="table text-left mb-3" style="background-color:lightgreen;">
+        <tr >
+            
+            <th colspan="2" rowspan="3" class="text-danger text-center" style="width:40%;font-size:30px">Patient Details </th>
+            <th>Patient Contact No  :</th>
+            <td>@Model.PatientContactNo</td>
+        </tr>
+        <tr>
+            <th>Patient Full Name  :</th>
+            <td>@Model.PatientFullName</td>
+            <th>Gender  :</th>
+            <td>@Model.Gender</td>
+        </tr>
+      
+        <tr>
+            <th>Age  :</th>
+            <td>@Model.Age</td>
+            <th>Problem Desc  :</th>
+            <td>@Model.ProblemDesc</td>
+        </tr>
+       
+        <tr>
+          
+        </tr>
+    </table>
+
+    @* <a asp-action="CasePaper"
+       asp-route-id="@Model.PackageOrderID"
+       asp-controller="Appointment"
+       asp-area="DoctorArea"
+       class="btn btn-info mt-2">Create CasePaper</a> *@
+</div>

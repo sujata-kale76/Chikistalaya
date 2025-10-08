@@ -1,0 +1,77 @@
+﻿@* <h1>Payment Details</h1>
+<form>
+    <label>Payment Mode</label>
+    <select >
+        <option>Select Pay Mode</option>
+        <option>Cash</option>
+        <option>Card</option>
+        <option>UPI</option>
+
+    </select>
+    <button type="submit" class="btn btn-success">MakePayment</button>
+</form> *@
+@model IEnumerable<UserCart>
+<h2> Cart For:=> @Context.Session.GetString("UserName") </h2>
+<hr />
+<div class="text-danger">
+    @TempData["Message"]
+</div>
+<hr />
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th> Sr. No. </th>
+            <th> Package Title</th>
+            <th> Package Desc </th>
+            <th> Price </th>
+            <th> Qty </th>
+            <th> Amount </th>
+            <th> Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int srno = 1;
+            decimal total = 0, amount = 0;
+        }
+        @foreach (var temp in Model)
+        {
+            <tr>
+                <td>@srno</td>
+
+                <td>@temp.TreatmentPackage.PackageTitle</td>
+                <td>
+                    <img src="@temp.TreatmentPackage.PackageDesc" width="50" height="50" />
+                </td>
+                <td>@temp.TreatmentPackage.Price</td>
+                <td>@temp.Qty</td>
+                <td>
+                    @{
+                        amount = temp.Qty * temp.Price;
+                        total += amount;
+                    }
+                    @amount
+                </td>
+                <td>
+                    <a asp-action="DeleteCart" asp-controller="Cart" asp-route-id="@temp.UserCartID" class="btn btn-danger">Delete </a>
+                </td>
+            </tr>
+            srno++;
+        }
+        <tr class="bg-info">
+            <td colspan="5"> Total Amount: </td>
+            <td>@total</td>
+        </tr>
+        <tr>
+            <td colspan="5"> Payment Mode: </td>
+            <td>
+                <form asp-action="MakePayment" asp-controller="Cart" method="post">
+                    <select name="paymentmode" asp-items="@Html.GetEnumSelectList<PaymentModeEnum>()">
+                        <option>Select Payment</option>
+                    </select>
+                    <input type="submit" value="Make Payment" class="btn btn-success" />
+                </form>
+            </td>
+        </tr>
+    </tbody>
+</table>

@@ -1,0 +1,49 @@
+﻿@model TreatmentPhoto
+<div class="container-fluid">
+    <div class="text-danger">
+        @TempData["Message"]
+    </div>
+    <div class="row">
+       <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="text-center">Treatment Photos List</h4>
+            </div>
+            <div class="card-body p-4">
+                 @await Component.InvokeAsync("TreatmentPhotoVC")
+            </div>
+        </div>
+        </div>
+         <div class="col-md-6">
+            <form asp-action="AddTreatmentphoto" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="TreatmentID" value="@ViewBag.TreatmentID" />
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="text-center"> Add Treatment Photos</h4>
+                        </div>
+                        <div class="card-body p-5">
+                        <div class="row">
+                            <label asp-for="PhotoTitle"></label>
+                            <input asp-for="PhotoTitle" class="form-control" />
+                        </div>
+                        <div class="row">
+                            <label asp-for="PhotoDesc"></label>
+                            <input asp-for="PhotoDesc" class="form-control"/>
+                        </div>
+                        <div class="row">
+                                <label asp-for="PhotoFile" class="form-label">Select Photo</label>
+                                <input type="file" asp-for="PhotoFile" class="form-control" />
+                                <span asp-validation-for="PhotoFile" class="text-danger"></span>
+
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success text-center ml-5" >Submit</button>
+                        </div>
+                    </div>
+                
+            
+            </form>
+         </div>
+        </div>
+    </div>
+   

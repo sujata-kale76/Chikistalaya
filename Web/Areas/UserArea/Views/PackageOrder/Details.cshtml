@@ -1,0 +1,81 @@
+﻿@model PackageOrder
+<div class="card p-5">
+    <div class="text-right " style="width:50px;">
+        <a asp-action="Index" class="btn btn-danger "> Back </a>
+    </div>
+    <h3 class="text-center"> Purchase Package Details</h3>
+<hr/>
+ 
+<table>
+    <tr>
+        <th> Package Order ID : </th>
+        <td> @Model.PackageOrderID</td>
+    </tr>
+    <tr>
+        <th> Order Date : </th>
+        <td> @Model.OrderDate</td>
+    </tr>
+    <tr>
+        <th> User Name : </th>
+        <td> @Model.User.FirstName</td>
+    </tr>
+  
+</table>
+<hr />
+<table class="table table-bordered ">
+    <thead class="bg-success">
+        <tr>
+            <th> Sr. No. </th>
+            <th> PackageTitle</th>
+            <th> Price </th>
+            <th> Qty </th>
+            
+            <th> Amount </th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int srno = 1;
+            decimal total = 0, amount = 0;
+        }
+        @foreach (var temp in Model.PackageOrderDets)
+        {
+            <tr>
+                <td>@srno</td>
+
+                <td>@temp.TreatmentPackage.PackageTitle</td>
+                <td>@temp.Price</td>
+                <td>@temp.Qty</td>
+                <td>
+                    @{
+                        amount = temp.Qty * temp.Price;
+                        total += amount;
+                    }
+                    @amount
+                </td>
+            </tr>
+            srno++;
+        }
+        <tr class="">
+            <th colspan="4"> Total Amount: </th>
+            <th>@total</th>
+        </tr>
+    </tbody>
+</table>
+
+<h3 class="text-center bg-success p-2" > Payment Details </h3>
+<table class="table table-bordered mb-3">
+    <tr>
+        <th> Payment Date :</th>
+        <td> @Model.PackageOrderpayments.FirstOrDefault().OrderDate</td>
+    </tr>
+    <tr>
+        <th> Amount :</th>
+        <td> @Model.PackageOrderpayments.FirstOrDefault().Amount</td>
+    </tr>
+    <tr>
+        <th>PayMent Mode:</th>
+        <td> @Model.PackageOrderpayments.FirstOrDefault().PaymentMode</td>
+    </tr>
+</table>
+</div>

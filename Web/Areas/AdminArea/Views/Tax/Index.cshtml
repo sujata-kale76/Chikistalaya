@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Tax>
+        <div class="card">
+            <div class="card-body">
+        <h5 class="card-title"><li>Tax Table</li></h5><hr/>
+        <div>
+            <a  class="btn btn-primary  align-items-center " asp-action="Create" > Create New</a>
+        </div>
+       <br/>
+        <div class="text-warning">
+            @TempData["Message"]
+        </div>
+                <!-- Table with hoverable rows -->
+        <table class="table table-bordered border-dark table-hover">
+                    <thead>
+                        <tr>
+                            <th scope="col">Sr.No</th>
+                            <th scope="col">Tax ID</th>
+                            <th scope="col">Tax Name</th>
+                            <th scope="col">Tax Percentage</th>
+                            <th scope="col">Edit</th>
+                            <th scope="col"> Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                @{
+                    Int64 srno = 1;
+                }
+                @foreach(var temp in Model)
+                {
+                    <tr>
+                        <td>@srno</td>
+
+                        <td>@temp.TaxID</td>
+                        <td>@temp.TaxName</td>
+                        <td>@temp.TaxPercetage</td>
+                        <td><a asp-action="Edit" asp-route-id="@temp.TaxID" class="btn btn-info">Edit</a></td>
+
+                        <td><a asp-action="Delete" asp-route-id="@temp.TaxID" class="btn btn-google">Delete</a></td>
+                    </tr>
+                    srno++;
+                }
+            </tbody>
+                </table>
+            
+
+            </div>
+        </div>

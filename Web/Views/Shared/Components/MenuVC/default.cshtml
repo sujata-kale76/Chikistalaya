@@ -1,0 +1,43 @@
+﻿<div>
+    <form asp-action="SearchByChikitsalaya" asp-controller="Home" method="post" style="margin-top:10px;">
+        
+            <div class="container">
+                <div class="row">
+                    <div class="col-3">
+                        @* <label class="form-label "><b>Select Treatment</b>   </label> *@
+                        <select class="form-control rounded-pill border-dark" name="TreatmentID" asp-items="@ViewBag.TreatmentID">
+                            <option>Select Treatment</option>
+                        </select>
+                    </div>
+
+                  @*   <div class="col-2">
+                        <label for="CountryName" class="form-label"> Select Country</label>
+                        <select class="form-control rounded-pill border-dark" asp-items="@ViewBag.CountryID" name="CountryID">
+                            <option value="0"> -- Select Country --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-2">
+                        <label for="StateName" class="form-label">Select State</label>
+                        <select class="form-control rounded-pill border-dark" name="StateID" asp-items="@ViewBag.StateID">
+                            <option value="0">  -- Select State -- </option>
+                        </select>
+                    </div> *@
+
+                    <div class="col-3">
+                        @* <label class="form-label text-center text-dark"><b>Select City</b></label> *@
+                        <select class="form-control rounded-pill border-dark" name="CityID" asp-items="@ViewBag.CityID">
+                            <option>Select City</option>
+                        </select>
+                    </div><br/>
+                </div><br/>
+            <div class="row">
+
+                <button type="submit" class="btn btn-main-2 btn-round-full">Search<i class="icofont-simple-right ml-2  "></i></button>
+
+            </div>
+            </div>
+       
+    </form>
+
+</div>

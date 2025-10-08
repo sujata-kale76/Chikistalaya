@@ -1,0 +1,63 @@
+﻿@model CasePaperProcedure
+<div class="container-fluid">
+    <div class="text-danger">
+        @TempData["Message"]
+    </div>
+    @await Component.InvokeAsync("PatientDetailsVC", new { id = ViewBag.AppointmentID })
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="text-center">Treatment Procedure List</h4>
+                </div>
+                <div class="card-body p-4">
+                    @await Component.InvokeAsync("CasePaperProcedureVC")
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <form asp-action="AddCasePaperProcedure" method="post" >
+                <input type="hidden" asp-for="CasePaperID" value="@ViewBag.CasePaperID" />
+                <input type="hidden" name="AppointmentID" value="@ViewBag.AppointmentID" />
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="text-center"> Add CasePaper Procedure</h4>
+                    </div>
+                    <div class="card-body p-5">
+                        <div class="row">
+                            <label asp-for="ProcedureStepTitle"></label>
+                            <input asp-for="ProcedureStepTitle" class="form-control" />
+                        </div>
+                        <div class="row">
+                            <label asp-for="ProcedureStepDetail"></label>
+                            <input asp-for="ProcedureStepDetail" class="form-control" />
+                        </div>
+                        <div class="row">
+                            <label asp-for="ProcedureDate" class="form-label"></label>
+                            <input asp-for="ProcedureDate" class="form-control" />
+                            <span asp-validation-for="ProcedureDate" class="text-danger"></span>
+
+                        </div>
+                        <div class="row">
+                            <label asp-for="ProcedureFor" class="form-label"></label>
+                            <input asp-for="ProcedureFor" class="form-control" />
+                            <span asp-validation-for="ProcedureFor" class="text-danger"></span>
+
+                        </div>
+                        <div class="row">
+                            <label asp-for="ResultOfProcedure" class="form-label"></label>
+                            <input asp-for="ResultOfProcedure" class="form-control" />
+                            <span asp-validation-for="ResultOfProcedure" class="text-danger"></span>
+
+                        </div>
+                        <button asp-action="Index" asp-controller="Appointment" asp-area="DoctorArea" class="btn btn-dark mt-3 ml-lg-5">Back</button>
+                        <button type="submit" class="btn btn-success text-center mt-3 ml-lg-5">Add</button>
+                    </div>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+</div>
+

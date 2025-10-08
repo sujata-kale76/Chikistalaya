@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Treatment>
+        <div class="card">
+            <div class="card-body">
+        <h5 class="card-title"><li>Treatment Table</li></h5><hr/>
+        <div>
+            <a  class="btn btn-primary  align-items-center " asp-action="Create" > Create New</a>
+        </div>
+       <br/>
+        <div class="text-warning">
+            @TempData["Message"]
+        </div>
+                <!-- Table with hoverable rows -->
+        <table class="table table-bordered border-dark table-hover">
+            <thead class="bg-success">
+                        <tr>
+                            
+                            <th scope="col">Treatment ID</th>
+                            <th scope="col">Treatment Name</th>
+                            <th scope="col">Treatment Desc</th>
+                            <th scope="col">TreatmentUseFullFor</th>
+                            <th scope="col">IsProcedure</th>
+                            <th scope="col">Duration In Min</th>
+                            <th scope="col">Edit</th>
+                            <th scope="col">Add Photo</th>
+                            <th scope="col">Add Procedure</th>
+                            <th scope="col"> Delete</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+               
+                @foreach(var temp in Model)
+                {
+                    <tr>
+                       
+
+                        <td>@temp.TreatmentID</td>
+                        <td>@temp.TreatmentName</td>
+                        <td>@temp.TreatmentDesc</td>
+                        <td>@temp.TreatmentUserFullFor</td>
+                        <td>@temp.IsProcedure</td>
+                        <td>@temp.Duration</td>
+                        <td><a asp-action="Edit" asp-route-id="@temp.TreatmentID" class="btn btn-info">Edit</a></td>
+                        <td><a asp-action="AddTreatmentPhoto" asp-controller="TreatmentPhotos" asp-route-id="@temp.TreatmentID" class="btn btn-success">Add Photo</a></td>
+
+                        <td><a asp-action="AddProcedure" asp-controller="TreatmentProcedure" asp-route-id="@temp.TreatmentID" class="btn btn-warning">Add procedure</a></td>
+                        <td><a asp-action="Delete" asp-route-id="@temp.TreatmentID" class="btn btn-google">Delete</a></td>
+                    </tr>
+                    
+                }
+            </tbody>
+                </table>
+
+            </div>
+        </div>

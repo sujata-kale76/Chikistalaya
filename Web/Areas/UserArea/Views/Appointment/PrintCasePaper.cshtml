@@ -1,0 +1,99 @@
+﻿@model IEnumerable< CasePaperMedicine>
+@{
+    Layout = null;
+}
+<style>
+    .flex-container {
+        margin: auto;
+        width: 50%;
+        border: 3px solid #73AD21;
+        padding: 10px;
+    }
+
+    .button {
+        background-color: #04AA6D;
+        border: none;
+        width: 200px;
+        color: white;
+        padding: 10px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        margin: 4px 2px;
+        cursor: pointer;
+        margin-left: 40%;
+    }
+
+    .button1 {
+        border-radius: 5px;
+    }
+</style>
+ <!DOCTYPE html>
+
+<div style="background-color:lightcyan;width:90%" class="flex-container">
+   
+    @await Component.InvokeAsync("PrintDoctorDetailsForUserVC", new { did = ViewBag.DoctorID })
+    @await Component.InvokeAsync("PrintPatientDetailsForUserVC", new { appointmentId = (long)ViewBag.AppointmentID })
+    <html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+  
+        <div id="printarea">
+            <div style="text-align:center">
+
+                <h2>Case Papers</h2>
+            </div>
+
+            <table style="width:80%;border-collapse:collapse;margin-left:100px;" border="1">
+                <thead>
+                    <tr style="background-color:lawngreen;">
+                        <th> Sr. No. </th>
+                        <th> Medicine Type </th>
+                        <th>  Medicine Name </th>
+                        <th> Frequency </th>
+                        <th> Qty </th>
+                        <th>Dosage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        Int64 srno = 1;
+                    }
+                    @foreach (var temp in Model)
+                    {
+                        <tr>
+                            <td>@srno</td>
+                            <td>@temp.Medicine.MedicineType</td>
+                            <td>@temp.Medicine.MedicineName</td>
+                            <td> @temp.Frequency</td>
+                            <td>@temp.Qty</td>
+                            <td>@temp.Dosage</td>
+                        </tr>
+                        srno++;
+                    }
+
+
+                </tbody>
+            </table>
+
+        </div>
+        <br />
+        <br />
+        <button class="button button1" id="btnprint" onclick="printorder()">
+            Print
+        </button>
+        <div style="margin-left:80%;margin-bottom:30px;">
+            <b style="margin-left:5px;">Signature</b><br />
+        </div>
+
+        <script type="text/javascript">
+            function printorder() {
+                window.print();
+            }
+        </script>
+    </body>
+</html>
+</div>

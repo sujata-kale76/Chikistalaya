@@ -1,0 +1,34 @@
+﻿@model City
+
+<div class="text-warning">
+    @TempData["Message"]
+</div>
+<div class="container align-content-center">
+    <div class="row">
+        <div class="col-3">
+        </div>
+        <div class="col-6 justify-content-center card">
+            <form asp-action="Edit" method="post" class="  p-5">
+                <h3 class="text-center">Update City </h3>
+                <hr/>
+                <input type="hidden" asp-for="CityID" />
+
+                <div class="mb-3">
+                    <label asp-for="CityName" class="form-label">City Name</label>
+                    <input asp-for="CityName" class="form-control">
+                </div>
+                <div>
+                    <label class="form-label">Select State</label>
+                    <select class="form-control" asp-for="StateID" asp-items="@ViewBag.StateID">
+                        <option>Select State</option>
+                    </select>
+                    <span asp-validation-for="CityID" class="text-danger"></span>
+                </div><br /><br />
+                <button type="reset" class="btn btn-dark ml-5">Reset</button>
+                <button type="submit" class="btn btn-success ml-5">Update</button>
+                <button class="btn btn-dark ml-5" asp-action="Index">Back</button>
+            </form>
+           
+        </div>
+    </div>
+</div>

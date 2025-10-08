@@ -1,0 +1,61 @@
+﻿@model TreatmentProcedure
+<div class="container-fluid">
+    <div class="text-danger">
+        @TempData["Message"]
+    </div>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="text-center">Treatment Procedure List</h4>
+                </div>
+                <div class="card-body p-4">
+                    @await Component.InvokeAsync("TreatmentProcedureVC")
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <form asp-action="AddProcedure" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="TreatmentID" value="@ViewBag.TreatmentID" />
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="text-center"> Add Treatment Procedure</h4>
+                    </div>
+                    <div class="card-body p-5">
+                        <div class="row">
+                            <label asp-for="ProcedureTitle"></label>
+                            <input asp-for="ProcedureTitle" class="form-control" />
+                        </div>
+                        <div class="row">
+                            <label asp-for="ProcedureDesc"></label>
+                            <input asp-for="ProcedureDesc" class="form-control" />
+                        </div>
+                        <div class="row">
+                            <label asp-for="Restriction" class="form-label"></label>
+                            <input  asp-for="Restriction" class="form-control" />
+                            <span asp-validation-for="Restriction" class="text-danger"></span>
+
+                        </div>
+                        <div class="row">
+                            <label asp-for="DurationInHours" class="form-label"></label>
+                            <input  asp-for="DurationInHours" class="form-control" />
+                            <span asp-validation-for="DurationInHours" class="text-danger"></span>
+
+                        </div>
+                        <div class="row">
+                            <label asp-for="IsStrayRequired" class="form-label"></label>
+                            <input asp-for="IsStrayRequired" class="form-control" />
+                            <span asp-validation-for="IsStrayRequired" class="text-danger"></span>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-success text-center ml-5">Add</button>
+                    </div>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+</div>
+

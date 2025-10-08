@@ -1,0 +1,46 @@
+﻿@model IEnumerable<PackageOrder>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><li>Package Order List</li></h5><hr />
+      
+        <br />
+        <div class="text-warning">
+            @TempData["Message"]
+        </div>
+        <!-- Table with hoverable rows -->
+        <table class="table table-bordered border-dark table-hover">
+            <thead class="bg-success">
+                <tr>
+                    <th scope="col">Sr.No</th>
+                    <th scope="col">UserName</th>
+                    <th scope="col">OrderDate</th>
+                    <th scope="col">IsPaid</th>
+                    
+                    <th scope="col"> Book Appointment</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    Int64 srno = 1;
+                }
+                @foreach (var temp in Model)
+                {
+                    <tr>
+                        <td>@srno</td>
+
+                        <td>@temp.User.userName</td>
+                        <td>@temp.OrderDate</td>
+                        <td>@temp.IsPaid</td>
+                        <td><a asp-action="BookAppointment" asp-route-id="@temp.PackageOrderID" class="btn btn-success">Book Appointment</a></td>
+                    </tr>
+                    srno++;
+                }
+            </tbody>
+        </table>
+        <!-- End Table with hoverable rows -->
+
+    </div>
+</div>
+@*     </div>
+</div> *@

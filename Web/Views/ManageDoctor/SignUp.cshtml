@@ -1,0 +1,103 @@
+﻿@model Doctor
+<div class="men">
+    <section class="page-title bg-1">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <br />
+                            <h5 class="card-title text-center"> Doctor SignUp </h5><hr />
+                            <div class="text-danger">
+                                @TempData["Message"]
+                            </div>
+                            <br />
+                            <form asp-action="SignUp" method="post" class="g-3 text-dark" enctype="multipart/form-data">
+                                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label class="form-label" asp-for="DoctorTitle"></label>
+                                        <input asp-for="DoctorTitle" class="form-control" />
+                                        <span asp-validation-for="DoctorTitle" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="inputNanme4" class="form-label" asp-for="JoinDate"></label>
+                                        <input asp-for="JoinDate" class="form-control" />
+                                        <span asp-validation-for="JoinDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label class="form-label" asp-for="FirstName"></label>
+                                        <input asp-for="FirstName" class="form-control" />
+                                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="inputNanme4" class="form-label" asp-for="LastName"></label>
+                                        <input asp-for="LastName" class="form-control" />
+                                        <span asp-validation-for="LastName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label class="form-label" asp-for="Address"></label>
+                                        <input asp-for="Address" class="form-control" />
+                                        <span asp-validation-for="Address" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="inputNanme4" class="form-label" asp-for="EmailID"></label>
+                                        <input asp-for="EmailID" class="form-control" />
+                                        <span asp-validation-for="EmailID" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label class="form-label" asp-for="MobileNo"></label>
+                                        <input asp-for="MobileNo" class="form-control" />
+                                        <span asp-validation-for="MobileNo" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-3">
+                                        <label class="form-label">Select City</label>
+                                        <select class="form-control" asp-for="CityID" asp-items="@ViewBag.CityID">
+                                            <option>Select City</option>
+                                        </select>
+                                        <span asp-validation-for="CityID" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-3">
+                                        <label class="form-label">Select Chikitsalaya</label>
+                                        <select class="form-control" asp-for="ChikitsalayaID" asp-items="@ViewBag.ChikitsalayaID">
+                                            <option>Select Chikitsalaya</option>
+                                        </select>
+                                        <span asp-validation-for="ChikitsalayaID" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label class="form-label" asp-for="Password"></label>
+                                        <input asp-for="Password" class="form-control" />
+                                        <span asp-validation-for="Password" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="inputNanme4" class="form-label" asp-for="PhotoFile"></label>
+                                        <input asp-for="PhotoFile" class="form-control" />
+                                        <span asp-validation-for="PhotoFile" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                </br></br>
+
+                                <div class="text-center">
+                                    <input class="btn btn-main btn-round-full" name="submit" type="submit" value="Register" />
+                                </div><br />
+                                <div class="text-center mt-4 font-weight-light">
+                                    You have an account? <a asp-action="SignIn" asp-controller="ManageDoctor" class="text-primary"><u>Login Here</u></a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><br /><br />
+
+</div>

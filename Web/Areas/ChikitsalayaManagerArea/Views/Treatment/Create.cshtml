@@ -1,0 +1,50 @@
+﻿@model Treatment
+
+<div class="text-danger">
+    @TempData["Message"]
+</div>
+<div class="container align-content-center">
+    <div class="row">
+        <div class="col-3">
+        </div>
+        <div class="col-6 justify-content-center card">
+            <form asp-action="Create" method="post" class=" dark p-5">
+                <div asp-validation-summary="ModelOnly" class="text-danger"/>
+                <h3 class="text-center">Create New Treatment </h3><hr/>
+                   <div class="mb-3">
+                       <label asp-for="TreatmentName" class="form-label">Treatment Name</label>
+                         <input asp-for="TreatmentName" class="form-control" >
+                         <span asp-validation-for="TreatmentName" class="text-danger"></span>
+                   </div>
+                <div class="mb-3">
+                    <label asp-for="TreatmentDesc" class="form-label">Treatment Desc</label>
+                    <input asp-for="TreatmentDesc" class="form-control">
+                    <span asp-validation-for="TreatmentDesc" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="TreatmentUserFullFor" class="form-label">TreatmentUseFullFor Name</label>
+                    <input asp-for="TreatmentUserFullFor" class="form-control">
+                    <span asp-validation-for="TreatmentUserFullFor" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="IsProcedure" class="form-label"></label>
+                    <input type="checkbox" asp-for="IsProcedure" class="form-control" style="height:20px;width:20px;">
+                    <span asp-validation-for="TreatmentName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Duration" class="form-label">Duration </label>
+                    <input asp-for="Duration" class="form-control" placeholder=" Duration In Hour" >
+                    <span asp-validation-for="Duration" class="text-danger"></span>
+                </div>
+                
+                   
+                <br /><br />
+
+                <button type="reset" class="btn btn-dark ml-5">Reset</button>
+                <button type="submit" class="btn btn-success ml-5">Submit</button>
+                <button class="btn btn-dark ml-5" asp-action="Index">Back</button>
+            </form>
+        </div>
+
+    </div>
+</div>

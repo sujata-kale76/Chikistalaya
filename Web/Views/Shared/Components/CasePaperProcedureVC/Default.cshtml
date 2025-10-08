@@ -1,0 +1,55 @@
+﻿<div class="row ">
+    <div>
+        <a class="btn btn-primary mb-3 align-items-center " asp-action="AddProcedure" asp-controller="TreatmentProcedure"> Create New</a>
+    </div>
+    <table class="table-sm table-bordered text-center">
+        <thead>
+            <tr>
+                <th>Srno  .</th>
+                <th>ProcedureStepTitle</th>
+                <th>ProcedureStepDetail</th>
+                <th>ProcedureDate</th>
+                <th>ProcedureFor</th>
+                <th>ResultOfProcedure</th>
+                <th>Delete</th>
+              
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                Int64 srno = 1;
+            }
+            @foreach (var temp in Model)
+            {
+                <tr>
+                    <td>@srno</td>
+                    <td>@temp.ProcedureStepTitle</td>
+                    <td>@temp.ProcedureStepDetail</td>
+                    <td>@temp.ProcedureDate</td>
+                    <td>@temp.ProcedureFor</td>
+                    <td>@temp.ResultOfProcedure</td>
+                   @* <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@temp.TreatmentProcedureID"
+                           asp-controller="TreatmentProcedure"
+                           asp-area="ChikitsalayaManagerArea"
+                           class="btn btn-info btn-sm mt-2">Edit</a>
+                    </td>*@
+                    <td>
+                        <a asp-action="Delete"
+                           asp-route-did="@temp.CasePaperProcedureID"
+                           asp-route-id="@temp.CasePaperID"
+                           asp-route-appointmentId="@ViewBag.AppointmentID"
+                           asp-controller="CasePaperProcedure"
+                           asp-area="DoctorArea"
+                           class="btn btn-danger btn-sm mt-2">Delete</a>
+                    </td> 
+                </tr>
+                srno++;
+
+
+            }
+        </tbody>
+    </table>
+
+</div>

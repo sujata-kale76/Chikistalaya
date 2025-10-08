@@ -1,0 +1,193 @@
+﻿@model ChikitsalayaManagerSignUpDto
+<div class="men">
+    <section class="page-title bg-1">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-body"></br/>
+                            <h3 class="card-title text-center"> Chikitsalaya SignUp </h3><hr /><br/>
+                            <div class="text-danger">
+                                @TempData["Message"]
+                            </div>
+                           
+                            <form asp-action="SignUp" method="post" class="g-3 text-dark" enctype="multipart/form-data">
+                                <div asp-validation-summary="ModelOnly" class="text-danger">
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label class="form-label" asp-for="FirstName"></label>
+                                        <input asp-for="FirstName" class="form-control" />
+                                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="inputNanme4" class="form-label" asp-for="LastName"></label>
+                                        <input asp-for="LastName" class="form-control" />
+                                        <span asp-validation-for="LastName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label for="inputNanme4" class="form-label" asp-for="Address"></label>
+                                        <textarea asp-for="Address" class="form-control" ></textarea>
+                                        <span asp-validation-for="Address" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="inputNanme4" class="form-label" asp-for="ChikitsalayaName"></label>
+                                        <input asp-for="ChikitsalayaName" class="form-control" />
+                                        <span asp-validation-for="ChikitsalayaName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label for="inputNanme4" class="form-label" asp-for="MobileNo"></label>
+                                        <input asp-for="MobileNo" class="form-control" />
+                                        <span asp-validation-for="MobileNo" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="inputNanme4" class="form-label" asp-for="EmailID"></label>
+                                        <input asp-for="EmailID" class="form-control" />
+                                        <span asp-validation-for="EmailID" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label for="inputNanme4" class="form-label" asp-for="OwnerName"></label>
+                                        <input asp-for="OwnerName" class="form-control" />
+                                        <span asp-validation-for="OwnerName" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-6">
+                                        <label>Chikitsalaya Contact No</label>
+                                        <input asp-for="ContactNo" class="form-control" />
+                                        <span asp-validation-for="ContactNo" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label for="inputNanme4" class="form-label" asp-for="JoinDate"></label>
+                                        <input asp-for="JoinDate" class="form-control" />
+                                        <span asp-validation-for="JoinDate" class="text-danger"></span>
+                                    </div>
+                                   
+                                    <div class="col-6">
+                                        <label for="inputNanme4" class="form-label" asp-for="EstablishmentDate"></label>
+                                        <input asp-for="EstablishmentDate" class="form-control" />
+                                        <span asp-validation-for="EstablishmentDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                   
+                                    <div class="col-3">
+                                        <label for="CountryName" class="form-label">Country Name</label>
+                                        <select class="form-control" asp-for="CountryID" asp-items="@ViewBag.CountryID" id="CountryID">
+                                            <option value="0">Select</option>
+                                        </select>
+                                        <span asp-validation-for="CountryID"></span>
+                                    </div>
+
+                                    <div class="col-3">
+                                        <label for="StateName" class="form-label">State Name</label>
+                                        <select class="form-control" asp-for="StateID" id="StateID" asp-items="@ViewBag.StateID">
+                                            <option value="0">Select</option>
+                                        </select>
+                                        <span asp-validation-for="StateID"></span>
+                                    </div>
+
+                                    <div class="col-3">
+                                        <label class="form-label">Select City</label>
+                                        <select class="form-control" asp-for="CityID" asp-items="@ViewBag.CityID">
+                                            <option>Select City</option>
+                                        </select>
+                                        <span asp-validation-for="CityID" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                   
+                                        <div class="col-6">
+                                            <label asp-for="PhotoFile" class="form-label">Select Photo</label>
+                                            <input type="file" asp-for="PhotoFile" class="form-control" />
+                                            <span asp-validation-for="PhotoFile" class="text-danger"></span>
+                                        </div>
+                                    <div class="col-6">
+                                        <label asp-for="Password" class="form-label"></label>
+                                                <input class="form-control" asp-for="Password" placeholder="Password">
+                                               <span asp-validation-for="Password" class="text-danger"></span>
+                                    </div>
+                                </div>
+                      
+                                <br/>
+                                <div class="text-center">
+                                    <input class="btn btn-main btn-round-full" type="submit" value="Register" />
+                                </div><br />
+                                <div class="text-center mt-4 font-weight-light">
+                                    You have an account? <a asp-action="SignIn" asp-controller="ManagerChikitsalaya" class="text-primary"><u>Login Here</u></a>
+                                </div>
+                                </form>
+                             </div>
+                        </div>
+                    </div>
+                 </div>
+             </div>
+    </section><br /><br />
+</div>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<script type="text/javascript">
+    $(function () {
+        $("#CountryID").change(function () {
+
+            var countryid=$(this).val()
+            if(countryid<=0){
+                return;
+            }
+
+            $.ajax({
+                url: "/ManagerChikitsalaya/GetStatesJson/" + countryid,
+                type: "Get",
+                contentType: "application/json",
+                success: function (result) {
+                   $("#StateID").empty();
+                   $("StateID").append("<option>select</option>");
+                   $.each(result,function(index,item){
+                       var opt=`<option value=${item.stateID}>${item.stateName}</option>`;
+                       $("#StateID").append(opt);
+                   });
+                },
+                error: function (err) {
+                    alert(JSON.stringify(err));
+                }
+            });
+
+        });
+              $("#StateID").change(function () {
+
+            var stateid=$(this).val()
+            if(stateid<=0){
+                return;
+            }
+
+            $.ajax({
+                url: "/ManagerChikitsalaya/GetCityJson/" + stateid,
+                type: "Get",
+                contentType: "application/json",
+                success: function (result) {
+                    //alert(JSON.stringify(result));
+                   $("#CityID").empty();
+                   $("CityID").append("<option>select</option>");
+                   $.each(result,function(index,item){
+                       var opt=`<option value=${item.cityID}>${item.cityName}</option>`;
+                       $("#CityID").append(opt);
+                   });
+                },
+                error: function (err) {
+                    alert(JSON.stringify(err));
+                }
+            });
+
+        });
+
+    });
+</script>

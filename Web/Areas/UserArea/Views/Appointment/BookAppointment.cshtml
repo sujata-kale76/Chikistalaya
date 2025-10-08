@@ -1,0 +1,42 @@
+﻿@model Appointment
+
+<div class="text-danger">
+    @TempData["Message"]
+</div>
+<div class="container align-content-center">
+    <div class="row">
+        <div class="col-3">
+        </div>
+        <div class="col-6 justify-content-center card">
+            <form asp-action="BookAppointment" method="post" class=" dark p-5">
+                <input type="hidden" asp-for="PackageOrderID" value="@ViewBag.PackageOrderID" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger" />
+                <h3 class="text-center">Book Appointment </h3><hr />
+                <div class="mb-3">
+                    <label asp-for="AppointmentDate" class="form-label"></label>
+                    <input asp-for="AppointmentDate" class="form-control">
+                    <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Location" class="form-label"></label>
+                    <input asp-for="Location" class="form-control">
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                </div>
+                <div>
+                    <label class="form-label">Select Doctor </label>
+                    <select class="form-control" asp-for="DoctorID" asp-items="ViewBag.DoctorID">
+                        <option value="">Select Doctor</option>
+                    </select>
+                    <span asp-validation-for="DoctorID" class="text-danger"></span>
+                </div>
+                <br /><br />
+
+                <button type="reset" class="btn btn-dark ml-5">Reset</button>
+                <button type="submit" class="btn btn-success ml-5">Submit</button>
+                <button class="btn btn-dark ml-5" asp-action="Index">Back</button>
+            </form>
+        </div>
+
+    </div>
+</div>

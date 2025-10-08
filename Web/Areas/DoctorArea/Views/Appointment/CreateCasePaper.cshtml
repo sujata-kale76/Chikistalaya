@@ -1,0 +1,86 @@
+﻿@model MedicineDto
+
+
+@await Component.InvokeAsync("PatientDetailsVC", new { id = ViewBag.AppointmentID })
+<div class="container align-content-center">
+    <div class="row">
+        <div class="col-12 justify-content-center card">
+            <form asp-action="CreateCasePaper" method="post" class=" dark p-5">
+                <input type="hidden" name="AppointmentID" asp-for="AppointmentID" />
+                <div asp-validation-summary="ModelOnly" class="text-danger" />
+                <h3 class="text-center">Create New Case Paper </h3><hr />
+                <div class="mb-3">
+                    <label asp-for="CasePaperDate" class="form-label"></label>
+                    <input asp-for="CasePaperDate" class="form-control">
+                    <span asp-validation-for="CasePaperDate" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Diagonosis" class="form-label"></label>
+                    <textarea asp-for="Diagonosis" class="form-control"></textarea>
+                    <span asp-validation-for="Diagonosis" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Problem" class="form-label"></label>
+                    <textarea asp-for="Problem" class="form-control"></textarea>
+                    <span asp-validation-for="Problem" class="text-danger"></span>
+                </div>
+               
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>MedicineType</th>
+                            <th>MedicineName</th>
+                            <th>Frequency</th>
+                            <th>Qty</th>
+                            <th>Dosage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                      @for(int i=0 ;i<=4;i++)
+                     {
+                     <tr>
+                        
+                         <td>
+                              <select class="form-control" name="MedicineType" asp-items="@Html.GetEnumSelectList<MedicineTypeEnum>()">
+                                    <option value="">Select MedicineType</option>
+                               </select>
+                              <span asp-validation-for="MedicineType" class="text-danger"></span>
+                         </td>
+                          <td>
+                             <select class="form-control" asp-for="MedicineID[i]" asp-items="@ViewBag.MedicineID">
+                                 <option value="">Select medicine Name</option>
+                                 <span asp-validation-for="MedicineID"></span>
+                             </select>
+                         </td>
+                         <td>
+                             <input asp-for="Frequency" class="form-control"/>
+                             <span asp-validation-for="Frequency"></span>
+                         </td>
+                        <td>
+                            <input asp-for="Qty" class="form-control" />
+                            <span asp-validation-for="Qty"></span>
+                        </td>
+                        <td>
+                            <input asp-for="Dosage" class="form-control" />
+                            <span asp-validation-for="Dosage"></span>
+                        </td>
+                     </tr>
+                    
+                     } 
+
+
+                    </tbody>
+                </table>
+              
+                <br /><br />
+               <div class="text-center">
+
+                    <button type="reset" class="btn btn-dark  ">Reset</button>
+                    <button type="submit" class="btn btn-success ml-5">Save</button>
+                    <button class="btn btn-dark ml-5" asp-action="Index">Back</button>
+               </div>
+            </form>
+        </div>
+
+    </div>
+</div>

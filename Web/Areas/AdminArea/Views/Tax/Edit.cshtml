@@ -1,0 +1,32 @@
+﻿@model Tax
+
+<div class="text-warning">
+    @TempData["Message"]
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-2">
+
+        </div>
+        <div class="col-6 card">
+            <form asp-action="Edit" method="post" class=" dark p-5">
+                <h3 class="text-center">Edit Tax </h3><hr />
+                
+                <input type="hidden" asp-for="TaxID" />
+
+                <div class="mb-3">
+                    <label asp-for="TaxName" class="form-label">Tax Name</label>
+                    <input asp-for="TaxName" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label asp-for="TaxPercetage" class="form-label">Tax Percentage</label>
+                    <input asp-for="TaxPercetage" class="form-control">
+                </div>
+
+                <button type="reset" class="btn btn-dark ml-5">Reset</button>
+                <button type="submit" class="btn btn-success ml-5">Update</button>
+                <button class="btn btn-dark ml-5" asp-action="Index">Back</button>
+            </form>
+        </div>
+    </div>
+</div>

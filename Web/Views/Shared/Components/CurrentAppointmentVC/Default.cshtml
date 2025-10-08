@@ -1,0 +1,45 @@
+﻿<div class="row ">
+  <div >
+        <h3 class="text-center"> Appointment List</h3>
+  </div>
+    <table class="table table-bordered text-center">
+        <thead class="bg-success">
+            <tr>
+                <th>Srno  .</th>
+                <th>AppointmentID</th>
+                <th>AppointmentDate</th>
+                <th>Location</th>
+                <th>Doctor Name</th>
+                <th>PackageOrderID</th>
+                <th>Print</th>
+               
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                Int64 srno = 1;
+            }
+            @foreach (var temp in Model)
+            {
+                <tr>
+                    <td>@srno</td>
+                    <td>@temp.AppointmentID</td>
+                    <td>@temp.AppointmentDate</td>
+                    <td>@temp.Location</td>
+                    <td>@temp.Doctor.FullName</td>
+                    <td>@temp.PackageOrderID</td>
+                    <td>
+                        <a asp-action="PrintCasePaper" asp-controller="Appointment"asp-route-did="@temp.DoctorID" asp-route-appointmentId="@temp.AppointmentID" class="btn btn-success">
+                            Print
+
+                        </a>
+                    </td>
+                </tr>
+                srno++;
+
+
+            }
+        </tbody>
+    </table>
+
+</div>

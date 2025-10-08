@@ -1,0 +1,21 @@
+﻿<style>
+    .custom-hover:hover {
+        background-color: #007bff;
+        color: white;
+        border-color: black;
+    }
+</style>
+
+<div class="card text-center">
+    <div class="card-header">
+        <h3 class="text-success">Select date and Get Daily Collection</h3>
+    </div>
+<div class="card-body text-center">
+        <form asp-action="DailyCollection" method="post">
+            <label style="font-size:large" for="date"><b>Select Date:</b></label>
+            <input type="date" id="date" name="date">
+            <input type="submit" value="Generate" class="btn ml-5 btn-success  " />
+
+        </form>
+    </div>
+</div>

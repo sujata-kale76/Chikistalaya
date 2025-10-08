@@ -1,0 +1,69 @@
+﻿@model IEnumerable<CasePaper>
+<div class="text-danger">
+    @TempData["Message"]
+</div>
+@await Component.InvokeAsync("PatientDetailsVC", new { id = ViewBag.AppointmentID })
+<form asp-action="CasePaper" method="post">
+<div class="row ">
+    <table class="table ">
+        <tr>
+            <td>
+                  <a class="btn btn-primary  align-items-center " asp-action="CreateCasePaper" asp-route-appointmentId="@ViewBag.AppointmentID"> Create New </a>
+
+            </td>
+            <td>
+                    <h4>List of Case Papers</h4>
+            </td>
+        </tr>
+    </table>
+    <div>
+    </div>
+   
+    <div>
+        <h3 class="text-center"></h3>
+    </div>
+    <table class="table table-bordered text-center">
+        <thead class="bg-success">
+            <tr>
+                <th>Srno  .</th>
+                <th>CasePapaerDate</th>
+                <th>Diagonosis</th>
+                <th>Problem</th>
+                <th>Edit</th>
+                <th>Delete</th>
+                <th>Procedure</th>
+                <th>Print</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                Int64 srno = 1;
+            }
+            @foreach (var temp in Model)
+            {
+                <tr>
+                    <td>@srno</td>
+                    <td>@temp.CasePaperDate</td>
+                    <td>@temp.Diagonosis</td>
+                    <td>@temp.Problem</td>
+                        <td><a asp-action="Edit" asp-route-id="@temp.CasePaperID" class="btn btn-info" asp-route-appointmentId="@ViewBag.AppointmentID">Edit</a></td>
+                        <td><a asp-action="Delete" asp-route-id="@temp.CasePaperID" class="btn btn-danger" asp-route-appointmentId="@ViewBag.AppointmentID">Delete</a></td>
+                        <td><a asp-action="AddCasePaperProcedure" asp-controller="CasePaperProcedure" asp-route-id="@temp.CasePaperID" asp-route-appointmentId="@ViewBag.AppointmentID"
+                             class="btn btn-warning"> procedure</a></td>
+                             <td>
+                            <a asp-action="PrintDoctorCasePaper" asp-route-id="@temp.CasePaperID" asp-route-appointmentId="@ViewBag.AppointmentID" class="btn btn-success">
+                                Print
+
+                                 </a>
+                             </td>
+                    </tr>
+                srno++;
+
+
+            }
+        </tbody>
+    </table>
+
+</div>
+</form>

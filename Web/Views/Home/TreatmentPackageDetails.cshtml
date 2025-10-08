@@ -1,0 +1,50 @@
+﻿@model TreatmentPackage
+
+<div class="text-danger">
+    @TempData["Message"]
+</div>
+<div class="container align-content-center">
+    <div class="row">
+        <div class="col-1">
+        </div>
+        <div class="col-9 justify-content-center card">
+            <form asp-action="TreatmentPackageDetails" method="post" class=" dark p-5">
+                <div asp-validation-summary="ModelOnly" class="text-danger"/>
+                <h3 class="text-center">Treatment Details </h3><hr/>
+                 <div class="row">
+                    <div class="mb-2 col-6">
+                        <label asp-for="PackageTitle" class="form-label">Package Title</label>
+                        <input asp-for="PackageTitle" class="form-control">
+                        <span asp-validation-for="PackageTitle" class="text-danger"></span>
+                    </div>
+                    <div class="mb-2 col-6">
+                        <label asp-for="PackageDesc" class="form-label">Package Desc</label>
+                        <input asp-for="PackageDesc" class="form-control">
+                        <span asp-validation-for="PackageDesc" class="text-danger"></span>
+                    </div>
+                 </div>
+                 <div class="row">
+                    <div class="col-6 mb-3">
+                        <label asp-for="Price" class="form-label">Price</label>
+                        <input asp-for="Price" class="form-control">
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <label class="form-label">Select Chikitsalaya</label>
+                        <select class="form-control" asp-for="ChikitsalayaID" asp-items="@ViewBag.ChikitsalayaID">
+                            <option>Select Chikitsalya</option>
+                        </select>
+                        <span asp-validation-for="ChikitsalayaID" class="text-danger"></span>
+                    </div><br />
+                 </div>
+                
+                <br /><br />
+               
+            </form>
+
+
+        </div>
+
+    </div>
+</div>
+               

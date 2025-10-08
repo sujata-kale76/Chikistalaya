@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Room>
+        <div class="card">
+            <div class="card-body">
+        <h5 class="card-title"><li>Room Table</li></h5><hr/>
+        <div>
+            <a  class="btn btn-primary  align-items-center " asp-action="Create" > Create New</a>
+        </div>
+       <br/>
+        <div class="text-warning">
+            @TempData["Message"]
+        </div>
+                <!-- Table with hoverable rows -->
+        <table class="table table-bordered border-dark table-hover">
+            <thead class="bg-success">
+                        <tr>
+                            <th scope="col">Sr.No</th>
+                            <th scope="col">Room ID</th>
+                            <th scope="col">Room No</th>
+                            <th scope="col">Floor No</th>
+                            <th scope="col">RoomCategory Name</th>
+                            <th scope="col">Edit</th>
+                            <th scope="col"> Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                @{
+                    Int64 srno = 1;
+                }
+                @foreach(var temp in Model)
+                {
+                    <tr>
+                        <td>@srno</td>
+
+                        <td>@temp.RoomID</td>
+                        <td>@temp.RoomNo</td>
+                        <td>@temp.Floor.FloorNo</td>
+                        <td>@temp.RoomCategory.RoomCategoryName</td>
+                        <td><a asp-action="Edit" asp-route-id="@temp.RoomID" class="btn btn-info">Edit</a></td>
+
+                        <td><a asp-action="Delete" asp-route-id="@temp.RoomID" class="btn btn-google">Delete</a></td>
+                    </tr>
+                    srno++;
+                }
+            </tbody>
+                </table>
+                <!-- End Table with hoverable rows -->
+
+            </div>
+        </div>
+@*     </div>
+</div> *@

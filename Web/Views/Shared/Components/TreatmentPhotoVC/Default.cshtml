@@ -1,0 +1,26 @@
+﻿    @* @foreach(var temp in Model)
+    {
+             
+        <div class="text-center">
+            <img src="@temp.PhotoPath" style="height:100px;width:110px" /><br />
+            <b class="text-success "> @temp.PhotoTitle</b><br/>
+            <a asp-action="Delete" asp-route-id="@temp.TreatmentPhotoID" asp-controller="TreatmentPhotos" asp-area="ChikitsalayaManagerArea" class="btn btn-danger">Delete</a>
+
+        </div>
+       
+    } *@
+<div class="row mt-3">
+    @foreach (var temp in Model)
+    {
+        <div class="col-md-3 text-center mb-4">
+            <img src="@temp.PhotoPath" class="img-fluid" style="height:100px;width:110px; object-fit:cover;" /><br />
+            <b class="text-success">@temp.PhotoTitle</b><br />
+            <a asp-action="Delete"
+               asp-route-id="@temp.TreatmentPhotoID"
+               asp-controller="TreatmentPhotos"
+               asp-area="ChikitsalayaManagerArea"
+               class="btn btn-danger btn-sm mt-2">Delete</a>
+        </div>
+    }
+</div>
+ 

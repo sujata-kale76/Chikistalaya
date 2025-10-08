@@ -1,0 +1,36 @@
+﻿@model Building
+
+<div class="text-warning">
+    @TempData["Message"]
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-2">
+
+        </div>
+        <div class="col-6 card">
+            <form asp-action="Edit" method="post" class=" dark p-5">
+                <h3 class="text-center">Edit Building </h3><hr />
+                
+                <input type="hidden" asp-for="BuildingID" />
+
+                <div class="mb-3">
+                    <label asp-for="BuildingName" class="form-label">Country Name</label>
+                    <input asp-for="BuildingName" class="form-control">
+                </div>
+                <div>
+                    <label class="form-label">Select Chikitsalaya</label>
+                    <select class="form-control" asp-for="ChikitsalayaID" asp-items="@ViewBag.ChikitsalayaID">
+                        <option>Select Chikitsalya</option>
+                    </select>
+                    <span asp-validation-for="ChikitsalayaID" class="text-danger"></span>
+                </div>
+                <br /><br />
+
+                <button type="reset" class="btn btn-dark ml-5">Reset</button>
+                <button type="submit" class="btn btn-success ml-5">Update</button>
+                <button class="btn btn-dark ml-5" asp-action="Index">Back</button>
+            </form>
+        </div>
+    </div>
+</div>

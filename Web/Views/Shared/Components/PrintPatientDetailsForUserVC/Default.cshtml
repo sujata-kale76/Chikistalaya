@@ -1,0 +1,23 @@
+﻿<div style="margin-top:20px; border:1px solid #ccc; border-radius:10px; padding:15px;">
+    <h2 style="margin:0; font-size:24px; text-align:center; background:#f2f2f2; padding:10px; border-radius:10px;">
+        Patient Details
+    </h2>
+    <table style="width:100%; margin-top:15px; border-collapse:collapse;" border="1">
+        <tr>
+            <th style="width:25%; text-align:right; padding:8px;">Patient Name :</th>
+            <td style="width:25%; padding:8px;">@Model.PatientFullName</td>
+            <th style="width:25%; text-align:right; padding:8px;">Contact No :</th>
+            <td style="width:25%; padding:8px;">@Model.PatientContactNo</td>
+        </tr>
+        <tr>
+            <th style="width:25%; text-align:right; padding:8px;">Gender :</th>
+            <td style="width:25%; padding:8px;">@Model.Gender</td>
+            <th style="width:25%; text-align:right; padding:8px;">Age  :</th>
+            <td style="width:25%; padding:8px;">@Model.Age</td>
+        </tr>
+        <tr>
+            <th style="text-align:right; padding:8px;">Problem Description:</th>
+            <td colspan="3" style="padding:8px;">@Model.ProblemDesc</td>
+        </tr>
+    </table>
+</div>

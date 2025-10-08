@@ -1,0 +1,49 @@
+﻿@model IEnumerable<State>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><li>State Table </li></h5><hr />
+        <div>
+            <a class="btn btn-primary align-items-center " asp-action="Create"> Create New</a>
+        </div>
+        <br />
+        <div class="text-warning">
+            @TempData["Message"]
+        </div>
+        <!-- Table with hoverable rows -->
+        <table class="table table-bordered border-primary table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Sr.No</th>
+                    <th scope="col">State ID</th>
+                    <th scope="col">State Name</th>
+                    <th scope="col">Country Name</th>
+                    <th scope="col">Edit</th>
+                    <th scope="col"> Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    Int64 srno = 1;
+                }
+                @foreach (var temp in Model)
+                {
+                    <tr>
+                        <td>@srno</td>
+
+                        <td>@temp.StateID</td>
+                        <td>@temp.StateName</td>
+                        <td>@temp.Country.CountryName</td>
+                        <td><a asp-action="Edit" asp-route-id="@temp.StateID" class="btn btn-info">Edit</a></td>
+
+                        <td><a asp-action="Delete" asp-route-id="@temp.StateID" class="btn btn-google">Delete</a></td>
+                    </tr>
+                    srno++;
+                }
+            </tbody>
+        </table>
+        <!-- End Table with hoverable rows -->
+
+    </div>
+</div>
+@*     </div>
+</div> *@

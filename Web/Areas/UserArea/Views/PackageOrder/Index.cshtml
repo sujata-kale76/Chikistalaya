@@ -1,0 +1,34 @@
+﻿
+@model IEnumerable<PackageOrder>
+<div class="card p-5">
+    <h4 class="mr-5 text-center"><li>Order Details</li></h4>
+<hr />
+<table class="table table-bordered">
+    <thead class="bg-success">
+        <tr>
+            <th> Purchase Package ID </th>
+            <th> Package Order Date </th>
+            <th> User Name</th>
+            <th> Amount </th>
+            <th> Payment Mode</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var temp in Model)
+        {
+            <tr>
+                <td>@temp.PackageOrderID</td>
+                <td>@temp.OrderDate</td>
+                <td>@temp.User.FirstName</td>
+                <td>@temp.PackageOrderDets.Sum(p => p.Qty * p.Price)</td>
+                <td>@temp.PaymentMode</td>
+                <td>
+                    <a class="btn btn-info" asp-action="Details" asp-controller="PackageOrder" asp-route-id="@temp.PackageOrderID">View Details </a>
+                </td>
+            </tr>
+
+        }
+    </tbody>
+</table>
+</div>

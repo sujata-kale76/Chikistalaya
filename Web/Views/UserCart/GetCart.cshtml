@@ -1,0 +1,88 @@
+﻿@model UserCart
+<div class="men">
+    <section class="page-title bg-1">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row">
+                <div class="container ">
+                    <div class="row">
+                        <div class="col-md-5">
+                        </div>
+                       
+                    </div>
+                    <div class="card ">
+                        <div class="card-header ">
+                            <div class="row">
+                                <div class="col-md-5"></div>
+                                <div class="widget mb-5 mb-lg-0">
+                                    <h3 class="text-capitalize mb-3 ">Treatment Payment</h3>
+                                    <div class="divider mb-1 ml-5 text-center"></div>
+                                    
+                                </div>
+                            </div>
+                        </div>  
+                        <div class="text-dark">
+                            @TempData["Message"]
+                        </div>
+                        
+                        <div class="card-body p-5">
+                      
+                                <form asp-action="AddToCart" asp-controller="Paymet" method="post">
+                                    <div asp-validation-summary="ModelOnly"></div>
+                                    <div class="row">
+                                       
+                                        <div class="col-md-3">
+                                        <b> <label asp-for="TreatmentPackage.PackageTitle"></label></b><br />
+                                            <textarea asp-for="TreatmentPackage.PackageTitle" ></textarea>
+                                        </div>
+                                        <div class="col-md-3">
+                                        <b><label asp-for="TreatmentPackage.PackageDesc"></label></b><br />
+                                            <textarea asp-for="TreatmentPackage.PackageDesc" ></textarea>
+                                        </div>
+                                        <div class="col-md-3">
+                                        <b><label asp-for="TreatmentPackage.Price"></label></b><br />
+                                            <input asp-for="TreatmentPackage.Price" />
+                                        </div>
+                                        <div class="col-md-3">
+                                        <b><label> Total Amount </label></b><br />
+                                            <input asp-for="TreatmentPackage.Price" />
+                                        </div>
+
+                                    </div><br/>
+                            </form>
+                        </div>
+                            <div class="card-footer">
+                            <div class="row">
+                                    <div class="col-md-3">
+                                        <a asp-action="DeleteCart" asp-controller="UserCart" asp-route-id="@Model.UserCartID" class="btn  btn-danger">Cancel </a>
+                                    </div>
+                                    <div class="col-md-4"></div>
+                                            <form asp-action="MakePayment" asp-controller="UserCart" method="post">
+                                            <div class="row">
+                                              
+                                                <div class="col-md-6">
+                                            <select name="paymentmode" class="form-control" asp-items="@Html.GetEnumSelectList<PaymentModeEnum>()">
+                                                <option value="0">Select Payment</option>
+                                            </select>
+
+
+                                        </div>
+                                            
+                                                <div class="col-md-6">
+                                            <input type="submit" value="Make Payment" class="btn btn-success"  />
+                                                 </div>
+                                    </div>
+                                            </form>
+                                
+                                   
+                            </div>
+                            </div>
+                         
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+</div>
+

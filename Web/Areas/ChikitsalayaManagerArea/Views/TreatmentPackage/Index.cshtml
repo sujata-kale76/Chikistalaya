@@ -1,0 +1,50 @@
+﻿@model IEnumerable<TreatmentPackage>
+        <div class="card">
+            <div class="card-body">
+        <h5 class="card-title"><li> Treatment Package + Package Det Table</li></h5><hr/>
+        <div>
+            <a  class="btn btn-primary  align-items-center " asp-action="Create" > Create New</a>
+        </div>
+       <br/>
+        <div class="text-warning">
+            @TempData["Message"]
+        </div>
+                <!-- Table with hoverable rows -->
+        <table class="table table-bordered border-dark table-hover">
+            <thead class="bg-success">
+                        <tr>
+                            <th scope="col">Sr.No</th>
+                            <th scope="col">Treatment Package ID</th>
+                            <th scope="col">Package Title</th>
+                            <th scope="col">Package Desc</th>
+                            <th scope="col">Chikitsalaya Name</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Edit</th>
+                            <th scope="col"> Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                @{
+                    Int64 srno = 1;
+                }
+                @foreach(var temp in Model)
+                {
+                    <tr>
+                        <td>@srno</td>
+
+                        <td>@temp.TreatmentPackageID</td>
+                        <td>@temp.PackageTitle</td>
+                        <td>@temp.PackageDesc</td>
+                        <td>@temp.Chikitsalaya.ChikitsalayaName</td>
+                        <td>@temp.Price</td>
+                        <td><a asp-action="Edit" asp-route-id="@temp.TreatmentPackageID" class="btn btn-info">Edit</a></td>
+
+                        <td><a asp-action="Delete" asp-route-id="@temp.TreatmentPackageID" class="btn btn-google">Delete</a></td>
+                    </tr>
+                    srno++;
+                }
+            </tbody>
+                </table>
+
+            </div>
+        </div>
